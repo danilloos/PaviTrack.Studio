@@ -291,6 +291,7 @@ interface LinhaEntrega {
   criado_em: string;
   cancelada_em: string | null;
   nota_fiscal_id: string | null;
+  nota?: { numero: string | null; serie: string | null } | null;
   recebimentos: LinhaRecebimento[] | null;
 }
 interface LinhaPedido {
@@ -376,6 +377,7 @@ function entregaVista(e: LinhaEntrega): EntregaVista {
     situacao: situacaoEntrega({ cancelada: e.cancelada_em !== null, recebimento }),
     recebimento,
     comNota: Boolean(e.nota_fiscal_id),
+    notaLigada: e.nota?.numero ? { notaNumero: e.nota.numero, notaSerie: e.nota.serie } : null,
   };
 }
 
@@ -460,7 +462,7 @@ export async function lerPedidosEmAberto(
     const q = supabase
       .from("ligante_pedido")
       .select(
-        "id, numero, obra_id, fornecedor_id, quantidade_t, encerrado_em, fornecedor:fornecedor(nome, ativo, homologado_ligante), conta:ligante_conta(usina_id, ligante_id, usina:usina(nome), ligante:ligante(nome)), entregas:ligante_entrega(id, prevista_t, criado_em, cancelada_em, nota_fiscal_id, recebimentos:ligante_recebimento(numero, peso_t, anulado, nota_numero, nota_serie, tanque_id, chegou_em, densidade_20_kgm3))"
+        "id, numero, obra_id, fornecedor_id, quantidade_t, encerrado_em, fornecedor:fornecedor(nome, ativo, homologado_ligante), conta:ligante_conta(usina_id, ligante_id, usina:usina(nome), ligante:ligante(nome)), entregas:ligante_entrega(id, prevista_t, criado_em, cancelada_em, nota_fiscal_id, nota:nota_fiscal(numero, serie), recebimentos:ligante_recebimento(numero, peso_t, anulado, nota_numero, nota_serie, tanque_id, chegou_em, densidade_20_kgm3))"
       )
       .eq("obra_id", obraId)
       .is("encerrado_em", null);
@@ -528,7 +530,7 @@ export async function lerContas(contaId?: string): Promise<LeituraContas> {
     const q = supabase
       .from("ligante_pedido")
       .select(
-        "id, numero, conta_id, obra_id, quantidade_t, previsto_para, observacao, criado_em, encerrado_em, encerrado_motivo, obra:obra(nome), fornecedor:fornecedor(nome), entregas:ligante_entrega(id, prevista_t, criado_em, cancelada_em, nota_fiscal_id, recebimentos:ligante_recebimento(numero, peso_t, anulado, nota_numero, nota_serie, tanque_id, chegou_em, densidade_20_kgm3))"
+        "id, numero, conta_id, obra_id, quantidade_t, previsto_para, observacao, criado_em, encerrado_em, encerrado_motivo, obra:obra(nome), fornecedor:fornecedor(nome), entregas:ligante_entrega(id, prevista_t, criado_em, cancelada_em, nota_fiscal_id, nota:nota_fiscal(numero, serie), recebimentos:ligante_recebimento(numero, peso_t, anulado, nota_numero, nota_serie, tanque_id, chegou_em, densidade_20_kgm3))"
       );
     return (contaId ? q.eq("conta_id", contaId) : q) as unknown as ConsultaPaginavel;
   }, ["numero"]);

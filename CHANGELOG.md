@@ -105,6 +105,7 @@ Quem atualiza uma instalação deve ler esta página antes ([`docs/atualizacao.m
 
 ### Corrigido
 
+- **Nota da entrega a caminho e nome do fornecedor** (só código). Na conta de ligante, a entrega "a caminho" criada pela nota fiscal mostrava "Sem nota"; agora mostra o número e a série da nota ligada. Na lista de fornecedores, o nome deixa de ser um link para uma página que não existe (dava erro 404).
 - **Botão preso em "Salvando…"** (só código). Quem não respondia ao pedido de localização do navegador não conseguia salvar fresagem, transferência de fresado, pilha, jazida, ficha de campo da jazida e pontos de coleta. Agora o registro é salvo sem a posição depois de 4 segundos.
 - **Página que rolava para o lado por causa da dica "?"** (só código). O balão fechado ocupava espaço e, perto da borda direita, alargava a página. Agora ele só ocupa espaço quando aberto.
 - **Aviso de usina que falta, para o gestor** (migration `0261`; aplicar no banco; sem mudança no aplicativo). Quando o cliente ainda não tinha nenhuma usina, o aviso dizia que só o administrador resolvia. O gestor da obra sempre pôde cadastrar, e agora recebe o atalho.

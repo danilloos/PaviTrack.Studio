@@ -28,7 +28,7 @@ import { PainelLigantes } from "../PainelLigantes";
 
 const recebimento = { numero: 1, pesoT: 29.6, anulado: false, notaNumero: "131", notaSerie: "1", tanqueId: null, chegouEm: "2026-12-16T12:20:00Z", densidade20: 1010.5 };
 const entrega = (id: string, extra: Partial<EntregaVista> = {}): EntregaVista => ({
-  id, previstaT: 30, situacao: "a_caminho", recebimento: null, comNota: false, ...extra,
+  id, previstaT: 30, situacao: "a_caminho", recebimento: null, comNota: false, notaLigada: null, ...extra,
 });
 const pedido = (numero: number, extra: Partial<PedidoVista> = {}): PedidoVista => ({
   id: `p${numero}`, numero, obraId: "o1", obraNome: "Obra Norte", fornecedorNome: "Fornecedor Exemplo", quantidadeT: 120, previstoPara: null, observacao: null,
@@ -245,6 +245,12 @@ describe("conta: botões por papel", () => {
     expect(screen.getByText("131, série 1")).toBeInTheDocument();
     expect(screen.getByText("77, série não informada")).toBeInTheDocument();
     expect(screen.getByText("Sem nota")).toBeInTheDocument();
+  });
+
+  it("entrega a caminho com nota ligada mostra número e série da nota, não 'Sem nota'", () => {
+    ver(LEITOR, conta([pedido(12, { entregas: [entrega("e1", { notaLigada: { notaNumero: "131", notaSerie: "1" }, comNota: true })] })]));
+    expect(screen.getByText("131, série 1")).toBeInTheDocument();
+    expect(screen.queryByText("Sem nota")).toBeNull();
   });
 
   it("corrigir mantém o tanque que saiu da lista (desativado ou de outra obra)", () => {

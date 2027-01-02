@@ -67,7 +67,7 @@ function Pedido({ conta, pedido, pode }: { conta: ContaVista; pedido: PedidoVist
   const colunas: DataTableColumn<EntregaVista>[] = [
     { key: "n", header: "Caminhão", accessor: (e) => pedido.entregas.indexOf(e) + 1 },
     { key: "t", header: "Toneladas", align: "right", accessor: (e) => <span className="tnum">{textoT(e.recebimento && !e.recebimento.anulado ? e.recebimento.pesoT : e.previstaT)}</span> },
-    { key: "nota", header: "Nota", accessor: (e) => textoNota(e.recebimento) },
+    { key: "nota", header: "Nota", accessor: (e) => textoNota(e.recebimento ?? e.notaLigada) },
     { key: "sit", header: "Situação", render: situacaoDaEntrega },
     {
       key: "acoes",

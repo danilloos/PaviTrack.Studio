@@ -260,6 +260,8 @@ export interface EntregaVista {
   recebimento: RecebimentoVista | null;
   /** A entrega nasceu de uma nota fiscal (`nota_fiscal_id` preenchido). */
   comNota: boolean;
+  /** Número e série da nota ligada à entrega; vale enquanto não há chegada com nota. */
+  notaLigada: { notaNumero: string; notaSerie: string | null } | null;
 }
 
 /** Pedido em aberto de um fornecedor homologado, para ligar uma nota fiscal a ele. */
