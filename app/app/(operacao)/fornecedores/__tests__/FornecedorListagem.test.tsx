@@ -26,6 +26,12 @@ beforeEach(() => {
 });
 
 describe("FornecedorListagem: homologação", () => {
+  it("o nome não é link para página de detalhe que não existe", () => {
+    const { container } = render(<FornecedorListagem rows={[linha("a", true)]} podeAdministrar={false} />);
+    expect(screen.getByText("Fornecedor a")).toBeInTheDocument();
+    expect(container.querySelector('a[href^="/fornecedores/"]')).toBeNull();
+  });
+
   it("mostra Sim e Não na coluna", () => {
     render(<FornecedorListagem rows={[linha("a", true), linha("b", false)]} podeAdministrar={false} />);
     const celulas = screen.getAllByTestId("fornecedor-homologado").map((c) => c.textContent);

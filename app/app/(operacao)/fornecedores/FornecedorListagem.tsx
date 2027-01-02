@@ -5,7 +5,6 @@
  * Mostra: nome, CNPJ formatado, situação badge, município/UF, ativo.
  */
 
-import Link from "next/link";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import type { FornecedorListRow } from "@/lib/fornecedor/schema";
 
@@ -65,12 +64,7 @@ export function FornecedorListagem({ rows, podeAdministrar }: FornecedorListagem
           {rows.map((r) => (
             <tr key={r.id} className="hover:bg-parchment/30" data-testid={`fornecedor-row-${r.id}`}>
               <td className="px-4 py-3">
-                <Link
-                  href={`/fornecedores/${r.id}`}
-                  className="text-forest-ink hover:underline font-semibold"
-                >
-                  {r.nome}
-                </Link>
+                <span className="text-forest-ink font-semibold">{r.nome}</span>
                 {r.razao_social && r.razao_social !== r.nome && (
                   <p className="text-app-label text-lichen">{r.razao_social}</p>
                 )}

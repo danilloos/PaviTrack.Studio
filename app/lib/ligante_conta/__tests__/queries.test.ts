@@ -304,6 +304,23 @@ describe("lerContas: entrega com nota", () => {
     const r = await lerContas();
     expect(r.ok && r.contas[0].pedidos[0].entregas.map((e) => [e.id, e.comNota])).toEqual([["e1", true], ["e2", false]]);
   });
+
+  it("notaLigada traz número e série da nota da entrega; sem nota, null", async () => {
+    h.respostas.ligante_conta = { data: [{ id: "c1", usina_id: "u1", ligante_id: "l1", minimo_t: null, usina: { nome: "U" }, ligante: { nome: "CAP", codigo: null, categoria: "cap_convencional" } }], error: null };
+    h.respostas.ligante_pedido = {
+      data: [{
+        id: "p1", numero: 1, conta_id: "c1", obra_id: "o1", quantidade_t: "50", previsto_para: null, observacao: null, criado_em: "2026-12-02T10:00:00Z", encerrado_em: null, encerrado_motivo: null,
+        obra: { nome: "O" }, fornecedor: { nome: "F" },
+        entregas: [
+          { id: "e1", prevista_t: "10", criado_em: "2026-12-10T10:00:00Z", cancelada_em: null, nota_fiscal_id: "n1", nota: { numero: "131", serie: "1" }, recebimentos: [] },
+          { id: "e2", prevista_t: "10", criado_em: "2026-12-10T11:00:00Z", cancelada_em: null, nota_fiscal_id: null, nota: null, recebimentos: [] },
+        ],
+      }],
+      error: null,
+    };
+    const r = await lerContas();
+    expect(r.ok && r.contas[0].pedidos[0].entregas.map((e) => e.notaLigada)).toEqual([{ notaNumero: "131", notaSerie: "1" }, null]);
+  });
 });
 
 describe("lerContas", () => {

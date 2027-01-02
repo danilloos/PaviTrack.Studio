@@ -3,7 +3,7 @@ import { ROTULO_PEDIDO, STATUS_ENTREGA, STATUS_PEDIDO, opcoesDeChegada } from ".
 import type { ContaVista, EntregaVista, PedidoVista } from "../schema";
 
 const entrega = (id: string, extra: Partial<EntregaVista> = {}): EntregaVista => ({
-  id, previstaT: 30, situacao: "a_caminho", recebimento: null, comNota: false, ...extra,
+  id, previstaT: 30, situacao: "a_caminho", recebimento: null, comNota: false, notaLigada: null, ...extra,
 });
 const pedido = (numero: number, extra: Partial<PedidoVista> = {}): PedidoVista => ({
   id: `p${numero}`, numero, obraId: "o1", obraNome: "Obra Norte", fornecedorNome: "Fornecedor Exemplo", quantidadeT: 120, previstoPara: null, observacao: null,
